@@ -1199,6 +1199,152 @@ p  { color: var(--text-body); line-height: 1.75; }
   opacity: .85;
 }
 
+/* Call CTA (ligação telefônica) */
+.call-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--accent);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  transition: var(--transition);
+  box-shadow: var(--shadow-gold);
+}
+
+.call-cta:hover {
+  background: var(--accent-dark);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(201,151,58,.4);
+}
+
+.call-cta i {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.call-cta-text strong {
+  display: block;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.call-cta-text span {
+  font-size: .8rem;
+  opacity: .85;
+}
+
+/* ==========================================
+   SPC / SERASA BANNER SECTION
+   ========================================== */
+.serasa-banner {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.serasa-banner::before {
+  content: '';
+  position: absolute;
+  bottom: -120px; left: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,151,58,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.serasa-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.serasa-badge {
+  background: rgba(201,151,58,.15);
+  border-color: rgba(201,151,58,.35);
+}
+
+.serasa-content h2 { color: #fff; }
+
+.serasa-lead { color: rgba(255,255,255,.82); }
+
+.serasa-features {
+  list-style: none;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.serasa-features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,.88);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.serasa-features li i {
+  width: 42px; height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201,151,58,.15);
+  border: 1px solid rgba(201,151,58,.3);
+  border-radius: 50%;
+  color: var(--accent-light);
+  font-size: 1rem;
+}
+
+.serasa-contact-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+}
+
+.serasa-contact-label {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+}
+
+.serasa-contact-card h3 {
+  color: var(--text-dark);
+  margin-bottom: 22px;
+  font-size: 1.35rem;
+}
+
+.serasa-contact-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.serasa-contact-line i { color: var(--accent); }
+
+.serasa-contact-line:hover { color: var(--accent-dark); }
+
+.serasa-whatsapp { width: 100%; justify-content: center; }
+
 /* ==========================================
    FOOTER
    ========================================== */
@@ -1316,82 +1462,6 @@ p  { color: var(--text-body); line-height: 1.75; }
 }
 
 /* ==========================================
-   FLOATING WHATSAPP BUTTON
-   ========================================== */
-.whatsapp-float {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px; height: 58px;
-  background: #25D366;
-  border-radius: 50%;
-  box-shadow: 0 4px 24px rgba(37, 211, 102, .5);
-  transition: var(--transition);
-  animation: whatsapp-pop .4s .5s cubic-bezier(.175,.885,.32,1.275) both;
-}
-
-@keyframes whatsapp-pop {
-  from { transform: scale(0); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
-}
-
-.whatsapp-float:hover {
-  background: #128C7E;
-  transform: scale(1.12);
-  box-shadow: 0 8px 36px rgba(37, 211, 102, .6);
-}
-
-.whatsapp-float i {
-  font-size: 1.55rem;
-  color: #fff;
-  line-height: 1;
-}
-
-/* Pulse ring */
-.whatsapp-float::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, .5);
-  animation: ring-pulse 2s ease-out infinite;
-}
-
-@keyframes ring-pulse {
-  0%  { transform: scale(.9); opacity: 0; }
-  40% { opacity: .8; }
-  100%{ transform: scale(1.5); opacity: 0; }
-}
-
-/* Tooltip */
-.whatsapp-float::after {
-  content: 'Fale conosco!';
-  position: absolute;
-  right: calc(100% + 12px);
-  background: var(--primary);
-  color: #fff;
-  font-size: .78rem;
-  font-weight: 600;
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(8px);
-  transition: opacity .25s, transform .25s;
-  box-shadow: var(--shadow-md);
-}
-
-.whatsapp-float:hover::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* ==========================================
    RESPONSIVE — TABLET (≤1024px)
    ========================================== */
 @media (max-width: 1024px) {
@@ -1421,6 +1491,11 @@ p  { color: var(--text-body); line-height: 1.75; }
 
   .diff-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .serasa-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
   .process-steps {
@@ -1531,14 +1606,6 @@ p  { color: var(--text-body); line-height: 1.75; }
   .footer-bottom {
     flex-direction: column;
     text-align: center;
-  }
-
-  /* WhatsApp float adjustments */
-  .whatsapp-float {
-    bottom: 20px;
-    right: 20px;
-    width: 52px;
-    height: 52px;
   }
 }
 
@@ -1679,7 +1746,6 @@ p  { color: var(--text-body); line-height: 1.75; }
    PRINT STYLES
    ========================================== */
 @media print {
-  .whatsapp-float,
   .hamburger,
   #header { display: none !important; }
   body { font-size: 12pt; }

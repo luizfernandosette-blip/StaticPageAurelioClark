@@ -1,32 +1,22 @@
 # ============================================================
 #  AURÉLIO CLARK CONTABILIDADE — robots.txt
 #  Site: https://aurelioclarkcontabilidade.com.br
-#  Atualizado: 2026-07-04
+#  Atualizado: 2026-11-29
 # ============================================================
 
 # Regra para todos os crawlers
+# IMPORTANTE: CSS, JS e imagens NÃO são bloqueados — o Google precisa
+# carregar esses arquivos para renderizar e indexar a página corretamente.
 User-agent: *
 Allow: /
-
-# Bloquear arquivos desnecessários para indexação
-Disallow: /css/
-Disallow: /js/
-Disallow: /imgs/fundo.png
-Disallow: /imgs/fundo_movel.png
-
-# Permitir explicitamente recursos importantes
-Allow: /imgs/logo.png
-Allow: /index.html
-Allow: /sitemap.xml
 
 # Regras específicas para o Googlebot (imagens incluídas)
 User-agent: Googlebot
 Allow: /
-Allow: /imgs/
 
 # Regras para Googlebot-Image (indexação de imagens)
 User-agent: Googlebot-Image
-Allow: /imgs/logo.png
+Allow: /imgs/
 
 # Bloquear bots de scraping maliciosos
 User-agent: AhrefsBot
